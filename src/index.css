@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0a0a0c;
+  --color-ember: #ae0a09;
+  --color-ember-deep: #7b1417;
+  --color-flame: #ed1b05;
+  --color-torch: #f75d0a;
+  --color-amber-lit: #f79b0c;
+  --color-alabaster: #f9f8f6;
+}
+
+:root {
+  color-scheme: light;
+  --legally-gradient: linear-gradient(90deg, #7b1417 0%, #ae0a09 35%, #f75d0a 75%, #f79b0c 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #0a0a0c;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth GPU-composited progress gradient */
+.flame-progress-bar {
+  background: var(--legally-gradient);
+  transform-origin: left center;
+}
+
+.flame-accent-line {
+  background: var(--legally-gradient);
+}
+
+/* Clean custom checkboxes/radios matching Ink & Ember */
+.ll-focus:focus-visible {
+  outline: 2px solid #ae0a09;
+  outline-offset: 2px;
+}
+
+/* Subtle architectural paper rule */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

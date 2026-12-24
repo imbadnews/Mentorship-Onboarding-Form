@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "MentorApplication": {
+      "title": "MentorApplication",
+      "description": "A submitted mentor onboarding and registration record for the Legally Lit One-on-One Mentorship Programme.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "description": "Unique human-readable application reference code (e.g. LL-2026-AB12CD).",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^LL-[0-9]{4}-[A-Z0-9]{6}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Application review lifecycle status managed exclusively by Legally Lit admins.",
+          "enum": ["pending", "under_review", "approved", "waitlisted", "declined"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal review notes recorded by Legally Lit administrators.",
+          "maxLength": 3000
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full legal or professional name of the prospective mentor.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Professional email address (PII, readable only by admins).",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "Contact number with WhatsApp country code (PII, readable only by admins).",
+          "minLength": 6,
+          "maxLength": 40
+        },
+        "designation": {
+          "type": "string",
+          "description": "Current professional title or designation.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "organisation": {
+          "type": "string",
+          "description": "Current organisation, law firm, or company.",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "location": {
+          "type": "string",
+          "description": "City and country.",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "description": "LinkedIn profile URL.",
+          "maxLength": 350
+        },
+        "yearsExperience": {
+          "type": "string",
+          "description": "Total years of professional legal experience.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "education": {
+          "type": "string",
+          "description": "Educational qualifications.",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "previousOrganisations": {
+          "type": "string",
+          "description": "Previous law firms or organisations, if applicable.",
+          "maxLength": 800
+        },
+        "barCouncilDetails": {
+          "type": "string",
+          "description": "Bar Council enrolment number and state, if applicable.",
+          "maxLength": 300
+        },
+        "languages": {
+          "type": "string",
+          "description": "Languages comfortable for mentorship sessions.",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "cvFileName": {
+          "type": "string",
+          "description": "Filename of uploaded CV PDF.",
+          "maxLength": 240
+        },
+        "cvLink": {
+          "type": "string",
+          "description": "Optional external shareable URL for CV PDF.",
+          "maxLength": 500
+        },
+        "hasCvAttachment": {
+          "type": "boolean",
+          "description": "True when a small PDF copy is stored in the attachments/cv subcollection document."
+        },
+        "photoFileName": {
+          "type": "string",
+          "description": "Filename of uploaded professional headshot.",
+          "maxLength": 240
+        },
+        "photoLink": {
+          "type": "string",
+          "description": "Optional external URL to high-resolution photograph.",
+          "maxLength": 500
+        },
+        "photoThumbnailDataUrl": {
+          "type": "string",
+          "description": "Optional client-compressed JPEG/WebP thumbnail data URL capped strictly under 120 KB.",
+          "maxLength": 120000
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short professional bio (100-150 words) for Legally Lit website.",
+          "minLength": 20,
+          "maxLength": 2500
+        },
+        "expertiseAreas": {
+          "type": "array",
+          "description": "Selected practice areas of expertise (bounded max 20)."
+        },
+        "expertiseOther": {
+          "type": "string",
+          "description": "Custom specified areas of expertise.",
+          "maxLength": 400
+        },
+        "specificSubjects": {
+          "type": "string",
+          "description": "Specific subjects, topics, or skills mentor can teach.",
+          "maxLength": 1500
+        },
+        "achievements": {
+          "type": "string",
+          "description": "Key achievements, publications, certifications, or notable experiences.",
+          "maxLength": 2000
+        },
+        "specialisedIndustries": {
+          "type": "string",
+          "description": "Particular organisations, industries, or practice niches.",
+          "maxLength": 1200
+        },
+        "sessionTypes": {
+          "type": "array",
+          "description": "Types of 1-on-1 mentorship sessions offered (bounded max 20)."
+        },
+        "sessionTypesOther": {
+          "type": "string",
+          "description": "Custom specified session types.",
+          "maxLength": 400
+        },
+        "menteeCategories": {
+          "type": "array",
+          "description": "Preferred mentee cohorts (bounded max 12)."
+        },
+        "excludedTopics": {
+          "type": "string",
+          "description": "Topics or queries mentor is not comfortable addressing.",
+          "maxLength": 1000
+        },
+        "multipleSessions": {
+          "type": "string",
+          "enum": ["Yes", "No", "Depending on availability"]
+        },
+        "shareResources": {
+          "type": "string",
+          "enum": ["Yes", "No", "Depending on the session"]
+        },
+        "meetingModes": {
+          "type": "array",
+          "description": "Preferred video meeting platforms (bounded max 6)."
+        },
+        "meetingModeOther": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sessionDurations": {
+          "type": "array",
+          "description": "Preferred session durations (bounded max 8)."
+        },
+        "sessionDurationOther": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "maxSessionsPerDay": {
+          "type": "string",
+          "enum": ["1", "2", "3", "4", "5", "More than 5", "Flexible"]
+        },
+        "sessionsPerWeek": {
+          "type": "string",
+          "enum": ["1–2", "3–5", "6–10", "More than 10", "Flexible"]
+        },
+        "bufferPeriod": {
+          "type": "string",
+          "enum": ["No buffer required", "10 minutes", "15 minutes", "30 minutes", "Other"]
+        },
+        "bufferPeriodOther": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sessionFormat": {
+          "type": "string",
+          "enum": ["One-on-One Only", "Small Group Sessions", "Both"]
+        },
+        "availableDays": {
+          "type": "array",
+          "description": "Days of the week generally available (bounded max 7)."
+        },
+        "exactTimings": {
+          "type": "string",
+          "description": "Day-by-day exact timings.",
+          "maxLength": 1200
+        },
+        "preferredTimeSlots": {
+          "type": "array",
+          "description": "Preferred 2-hour time slot blocks (bounded max 10)."
+        },
+        "preferredTimeSlotsOther": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "timeZone": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "timeZoneOther": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "bookingNotice": {
+          "type": "string",
+          "enum": ["24 Hours", "48 Hours", "72 Hours", "1 Week"]
+        },
+        "availabilityUpdateFreq": {
+          "type": "string",
+          "enum": ["Weekly", "Bi-weekly", "Monthly", "Only when there is a change"]
+        },
+        "blackoutPeriods": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "schedulePreference": {
+          "type": "string",
+          "enum": ["Weekly", "Monthly", "Both are fine"]
+        },
+        "notificationChannel": {
+          "type": "string",
+          "enum": ["Email", "WhatsApp", "Both"]
+        },
+        "rescheduleNotice": {
+          "type": "string",
+          "enum": ["12 Hours", "24 Hours", "48 Hours", "Other"]
+        },
+        "rescheduleNoticeOther": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "mentorCancelNotice": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "policy24HrComfort": {
+          "type": "string",
+          "enum": ["Yes", "No", "Open to discussion"]
+        },
+        "emergencyCoordination": {
+          "type": "string",
+          "enum": ["Yes", "No"]
+        },
+        "teamCancellationMgmt": {
+          "type": "string",
+          "enum": ["Yes", "No"]
+        },
+        "preferredFee": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "fee15": { "type": "string", "maxLength": 80 },
+        "fee30": { "type": "string", "maxLength": 80 },
+        "fee45": { "type": "string", "maxLength": 80 },
+        "fee60": { "type": "string", "maxLength": 80 },
+        "fee90": { "type": "string", "maxLength": 80 },
+        "feesNegotiable": {
+          "type": "string",
+          "enum": ["Yes", "No", "Depending on the engagement terms"]
+        },
+        "paymentFacilitation": {
+          "type": "string",
+          "enum": ["Yes", "No", "Open to discussion"]
+        },
+        "gstRegistered": {
+          "type": "string",
+          "enum": ["Yes", "No", "Not Applicable"]
+        },
+        "commercialTerms": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "displayConsents": {
+          "type": "array",
+          "description": "Profile fields consented for display on website (bounded max 14)."
+        },
+        "profileVisibleBeforeBooking": {
+          "type": "string",
+          "enum": ["Yes", "No"]
+        },
+        "promotionalUsageConsent": {
+          "type": "string",
+          "enum": ["Yes", "No", "Only with prior approval"]
+        },
+        "officialChannelComms": {
+          "type": "string",
+          "enum": ["Yes", "No"]
+        },
+        "additionalBackground": { "type": "string", "maxLength": 1500 },
+        "programmeSuggestions": { "type": "string", "maxLength": 1500 },
+        "additionalInfo": { "type": "string", "maxLength": 1500 },
+        "declarationChecks": {
+          "type": "array",
+          "description": "The 6 confirmed declaration checkboxes."
+        },
+        "finalConfirmation": {
+          "type": "boolean",
+          "description": "Final agreement and consent to be contacted."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "status",
+        "adminNotes",
+        "fullName",
+        "email",
+        "whatsapp",
+        "designation",
+        "organisation",
+        "location",
+        "yearsExperience",
+        "education",
+        "languages",
+        "bio",
+        "expertiseAreas",
+        "sessionTypes",
+        "menteeCategories",
+        "meetingModes",
+        "sessionDurations",
+        "availableDays",
+        "timeZone",
+        "displayConsents",
+        "declarationChecks",
+        "finalConfirmation",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "CvAttachment": {
+      "title": "CvAttachment",
+      "description": "Optional small PDF CV copy stored in a subcollection to keep main list queries lightweight and free-tier friendly.",
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["application/pdf"]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 520000
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["fileName", "mimeType", "sizeBytes", "dataUrl", "uploadedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator account record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/mentorApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/MentorApplication" },
+      "description": "Submitted mentor onboarding applications. Public create-only with strict validation; admin-only read/list/update/delete."
+    },
+    "/mentorApplications/{applicationId}/attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/CvAttachment" },
+      "description": "Optional small PDF CV attachment paired atomically with a mentor application."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role-based access records for Legally Lit administrators."
+    }
+  }
+}

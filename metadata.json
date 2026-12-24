@@ -1,0 +1,6 @@
+{
+  "name": "Legally Lit — Mentor Onboarding Portal",
+  "description": "Official One-on-One Mentorship Programme mentor onboarding, registration form, and submissions review dashboard for Legally Lit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
