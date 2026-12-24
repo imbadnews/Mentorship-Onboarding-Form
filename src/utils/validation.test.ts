@@ -125,15 +125,36 @@ test('formatExactTimingsTemplate preserves existing day timings and adds new sel
   assert.equal(out, 'Monday: 5:00 PM – 8:00 PM\nSaturday: 6:00 PM – 8:00 PM');
 });
 
-test('sanitizeFormDataForFirestore normalizes email and URL and clamps strings', () => {
+test('sanitizeFormDataForFirestore normalizes email and URL, enforces Zoom + One-on-One, and clamps strings', () => {
   const raw = buildValidData();
   raw.email = '  ARJUN.MEHTA@CHAMBERS.IN  ';
   raw.linkedinUrl = 'linkedin.com/in/arjunmehta';
   raw.bio = 'a'.repeat(4000);
+  raw.meetingModes = ['Google Meet'];
+  raw.meetingModeOther = 'Teams';
+  raw.sessionFormat = 'Both';
+  raw.notificationChannel = 'WhatsApp';
+  raw.teamCancellationMgmt = 'Yes';
+  raw.paymentFacilitation = 'Yes';
   const clean = sanitizeFormDataForFirestore(raw);
   assert.equal(clean.email, 'arjun.mehta@chambers.in');
   assert.equal(clean.linkedinUrl, 'https://linkedin.com/in/arjunmehta');
   assert.equal(clean.bio.length, 2500);
+  assert.deepEqual(clean.meetingModes, ['Zoom']);
+  assert.equal(clean.meetingModeOther, '');
+  assert.equal(clean.sessionFormat, 'One-on-One Only');
+  assert.equal(clean.notificationChannel, '');
+  assert.equal(clean.teamCancellationMgmt, '');
+  assert.equal(clean.paymentFacilitation, '');
+});
+
+test('Section 4 passes without meetingModes because sessions are Zoom only', () => {
+  const errs = validateSection(3, {
+    ...buildValidData(),
+    meetingModes: [],
+    sessionDurations: ['30 Minutes'],
+  });
+  assert.deepEqual(errs, {});
 });
 
 test('isSectionComplete distinguishes filled vs untouched optional sections', () => {

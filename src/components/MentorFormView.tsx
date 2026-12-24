@@ -23,16 +23,13 @@ import {
   FORM_SECTIONS,
   GST_OPTIONS,
   MAX_SESSIONS_PER_DAY,
-  MEETING_MODES,
   MENTEE_CATEGORIES,
   MULTIPLE_SESSIONS_OPTIONS,
-  NOTIFICATION_CHANNELS,
   PREVIEW_MODE_SKIP_REQUIRED,
   PROMO_CONSENT_OPTIONS,
   RESCHEDULE_NOTICES,
   SCHEDULE_PREFERENCES,
   SESSION_DURATIONS,
-  SESSION_FORMATS,
   SESSION_TYPES,
   SESSIONS_PER_WEEK,
   SHARE_RESOURCES_OPTIONS,
@@ -939,39 +936,6 @@ export function MentorFormView({
                       <div className="space-y-7">
                         <FieldWrapper
                           number="25"
-                          label="Preferred mode of conducting mentorship sessions"
-                          required
-                          error={errors.meetingModes}
-                        >
-                          <CheckboxGrid
-                            name="meetingModes"
-                            options={MEETING_MODES}
-                            selected={formData.meetingModes}
-                            onChange={(next) => setField('meetingModes', next)}
-                            hasError={Boolean(errors.meetingModes)}
-                          />
-                          {formData.meetingModes.includes('Other') && (
-                            <div className="pt-2">
-                              <TextInput
-                                id="meetingModeOther"
-                                value={formData.meetingModeOther}
-                                maxLength={FIELD_LIMITS.meetingModeOther}
-                                hasError={Boolean(errors.meetingModeOther)}
-                                onChange={(e) => setField('meetingModeOther', e.target.value)}
-                                placeholder="Specify other meeting platform"
-                                aria-label="Specify other meeting platform"
-                              />
-                              {errors.meetingModeOther && (
-                                <p role="alert" className="text-xs font-medium text-[#AE0A09] mt-1">
-                                  {errors.meetingModeOther}
-                                </p>
-                              )}
-                            </div>
-                          )}
-                        </FieldWrapper>
-
-                        <FieldWrapper
-                          number="26"
                           label="Preferred duration of each session"
                           required
                           error={errors.sessionDurations}
@@ -1004,7 +968,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="27"
+                          number="26"
                           label="Maximum number of sessions you can conduct per day"
                         >
                           <RadioGroup
@@ -1019,7 +983,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="28"
+                          number="27"
                           label="How many sessions can you comfortably conduct per week?"
                         >
                           <RadioGroup
@@ -1033,7 +997,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="29"
+                          number="28"
                           label="Would you prefer a buffer period between consecutive sessions?"
                           error={errors.bufferPeriodOther}
                         >
@@ -1059,20 +1023,6 @@ export function MentorFormView({
                             </div>
                           )}
                         </FieldWrapper>
-
-                        <FieldWrapper
-                          number="30"
-                          label="Are you comfortable conducting sessions with students individually only, or would you also consider small group sessions?"
-                        >
-                          <RadioGroup
-                            name="sessionFormat"
-                            options={SESSION_FORMATS}
-                            value={formData.sessionFormat}
-                            onChange={(v) =>
-                              setField('sessionFormat', v as MentorFormData['sessionFormat'])
-                            }
-                          />
-                        </FieldWrapper>
                       </div>
                     )}
 
@@ -1080,7 +1030,7 @@ export function MentorFormView({
                     {currentStep === 4 && (
                       <div className="space-y-7">
                         <FieldWrapper
-                          number="31"
+                          number="29"
                           label="Select all the days you are generally available"
                           required
                           error={errors.availableDays}
@@ -1095,7 +1045,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="32"
+                          number="30"
                           label="Mention your exact available timings for each selected day."
                           htmlFor="exactTimings"
                           helper="Example: Monday: 5:00 PM – 8:00 PM · Wednesday: 6:00 PM – 9:00 PM · Saturday: 11:00 AM – 2:00 PM"
@@ -1131,7 +1081,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="33"
+                          number="31"
                           label="Preferred time slots"
                           error={errors.preferredTimeSlotsOther}
                         >
@@ -1157,7 +1107,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="34"
+                          number="32"
                           label="Time Zone"
                           required
                           error={errors.timeZone || errors.timeZoneOther}
@@ -1184,7 +1134,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="35"
+                          number="33"
                           label="How much advance notice would you prefer before a session is booked?"
                         >
                           <RadioGroup
@@ -1198,7 +1148,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="36"
+                          number="34"
                           label="How frequently can you update your availability?"
                         >
                           <RadioGroup
@@ -1215,7 +1165,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="37"
+                          number="35"
                           label="Are there any dates or periods when you are generally unavailable (holidays, examination periods, professional commitments, etc.)?"
                           htmlFor="blackoutPeriods"
                         >
@@ -1229,41 +1179,22 @@ export function MentorFormView({
                           />
                         </FieldWrapper>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                          <FieldWrapper
-                            number="38"
-                            label="Would you prefer to receive a weekly or monthly booking schedule?"
-                          >
-                            <RadioGroup
-                              name="schedulePreference"
-                              options={SCHEDULE_PREFERENCES}
-                              value={formData.schedulePreference}
-                              onChange={(v) =>
-                                setField(
-                                  'schedulePreference',
-                                  v as MentorFormData['schedulePreference'],
-                                )
-                              }
-                            />
-                          </FieldWrapper>
-
-                          <FieldWrapper
-                            number="39"
-                            label="How would you prefer to receive booking notifications?"
-                          >
-                            <RadioGroup
-                              name="notificationChannel"
-                              options={NOTIFICATION_CHANNELS}
-                              value={formData.notificationChannel}
-                              onChange={(v) =>
-                                setField(
-                                  'notificationChannel',
-                                  v as MentorFormData['notificationChannel'],
-                                )
-                              }
-                            />
-                          </FieldWrapper>
-                        </div>
+                        <FieldWrapper
+                          number="36"
+                          label="Would you prefer to receive a weekly or monthly booking schedule?"
+                        >
+                          <RadioGroup
+                            name="schedulePreference"
+                            options={SCHEDULE_PREFERENCES}
+                            value={formData.schedulePreference}
+                            onChange={(v) =>
+                              setField(
+                                'schedulePreference',
+                                v as MentorFormData['schedulePreference'],
+                              )
+                            }
+                          />
+                        </FieldWrapper>
                       </div>
                     )}
 
@@ -1271,7 +1202,7 @@ export function MentorFormView({
                     {currentStep === 5 && (
                       <div className="space-y-7">
                         <FieldWrapper
-                          number="40"
+                          number="37"
                           label="How much advance notice would you require if a student wishes to reschedule?"
                           error={errors.rescheduleNoticeOther}
                         >
@@ -1299,7 +1230,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="41"
+                          number="38"
                           label="In case you become unavailable after a booking is confirmed, how much advance notice can you generally provide?"
                           htmlFor="mentorCancelNotice"
                         >
@@ -1313,7 +1244,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="42"
+                          number="39"
                           label="Would you be comfortable with a rescheduling policy under which students must request changes at least 24 hours before the scheduled session?"
                         >
                           <RadioGroup
@@ -1327,7 +1258,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="43"
+                          number="40"
                           label="In case of an emergency or unavoidable professional commitment, would you be willing to coordinate an alternative slot with the student through the Legally Lit team?"
                         >
                           <RadioGroup
@@ -1342,23 +1273,6 @@ export function MentorFormView({
                             }
                           />
                         </FieldWrapper>
-
-                        <FieldWrapper
-                          number="44"
-                          label="Would you be comfortable with Legally Lit coordinating all cancellations, rescheduling requests and booking-related communication?"
-                        >
-                          <RadioGroup
-                            name="teamCancellationMgmt"
-                            options={YES_NO}
-                            value={formData.teamCancellationMgmt}
-                            onChange={(v) =>
-                              setField(
-                                'teamCancellationMgmt',
-                                v as MentorFormData['teamCancellationMgmt'],
-                              )
-                            }
-                          />
-                        </FieldWrapper>
                       </div>
                     )}
 
@@ -1366,7 +1280,7 @@ export function MentorFormView({
                     {currentStep === 6 && (
                       <div className="space-y-7">
                         <FieldWrapper
-                          number="45"
+                          number="41"
                           label="What is your preferred professional fee per session?"
                           htmlFor="preferredFee"
                           helper="Mention currency (e.g. INR 1,500 per 30-min session, USD 40, or Pro bono)."
@@ -1381,7 +1295,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="46"
+                          number="42"
                           label="Please specify the fee corresponding to your preferred session duration"
                           helper="Leave blank for durations you do not offer."
                         >
@@ -1415,7 +1329,7 @@ export function MentorFormView({
                           </div>
                         </FieldWrapper>
 
-                        <FieldWrapper number="47" label="Are your proposed fees negotiable?">
+                        <FieldWrapper number="43" label="Are your proposed fees negotiable?">
                           <RadioGroup
                             name="feesNegotiable"
                             options={FEES_NEGOTIABLE_OPTIONS}
@@ -1426,24 +1340,7 @@ export function MentorFormView({
                           />
                         </FieldWrapper>
 
-                        <FieldWrapper
-                          number="48"
-                          label="Are you comfortable with Legally Lit facilitating student bookings, collecting payments and coordinating the payout process?"
-                        >
-                          <RadioGroup
-                            name="paymentFacilitation"
-                            options={YES_NO_DISCUSSION}
-                            value={formData.paymentFacilitation}
-                            onChange={(v) =>
-                              setField(
-                                'paymentFacilitation',
-                                v as MentorFormData['paymentFacilitation'],
-                              )
-                            }
-                          />
-                        </FieldWrapper>
-
-                        <FieldWrapper number="49" label="Are you registered under GST?">
+                        <FieldWrapper number="44" label="Are you registered under GST?">
                           <RadioGroup
                             name="gstRegistered"
                             options={GST_OPTIONS}
@@ -1455,7 +1352,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="50"
+                          number="45"
                           label="Any additional commercial terms or conditions you would like us to consider?"
                           htmlFor="commercialTerms"
                         >
@@ -1475,7 +1372,7 @@ export function MentorFormView({
                     {currentStep === 7 && (
                       <div className="space-y-7">
                         <FieldWrapper
-                          number="51"
+                          number="46"
                           label="Would you consent to displaying the following information on the Legally Lit website?"
                           helper="Uncheck any item you would prefer to keep off your public mentor profile."
                         >
@@ -1507,7 +1404,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="52"
+                          number="47"
                           label="Would you be comfortable with students viewing your professional profile before booking a session?"
                         >
                           <RadioGroup
@@ -1524,7 +1421,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="53"
+                          number="48"
                           label="Would you be comfortable with Legally Lit using your professional photograph, bio and designation for promotional posts, website listings and mentorship-related announcements?"
                         >
                           <RadioGroup
@@ -1541,7 +1438,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="54"
+                          number="49"
                           label="Would you be comfortable receiving student queries and booking-related communication through official Legally Lit channels rather than sharing your personal contact details?"
                         >
                           <RadioGroup
@@ -1563,7 +1460,7 @@ export function MentorFormView({
                     {currentStep === 8 && (
                       <div className="space-y-6">
                         <FieldWrapper
-                          number="55"
+                          number="50"
                           label="Is there anything else you would like us to know about your professional background or mentorship preferences?"
                           htmlFor="additionalBackground"
                         >
@@ -1578,7 +1475,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="56"
+                          number="51"
                           label="Do you have any suggestions that could improve the One-on-One Mentorship Programme?"
                           htmlFor="programmeSuggestions"
                         >
@@ -1593,7 +1490,7 @@ export function MentorFormView({
                         </FieldWrapper>
 
                         <FieldWrapper
-                          number="57"
+                          number="52"
                           label="Is there any additional information or documentation you would like to share?"
                           htmlFor="additionalInfo"
                         >

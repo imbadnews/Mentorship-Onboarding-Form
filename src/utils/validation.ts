@@ -167,12 +167,6 @@ export function validateSection(sectionIndex: number, data: MentorFormData): Val
     }
 
     case 3: {
-      if (data.meetingModes.length === 0) {
-        errors.meetingModes = 'Please select at least one preferred meeting platform.';
-      }
-      if (data.meetingModes.includes('Other') && !data.meetingModeOther.trim()) {
-        errors.meetingModeOther = 'Please specify your preferred meeting platform.';
-      }
       if (data.sessionDurations.length === 0) {
         errors.sessionDurations = 'Please select at least one preferred session duration.';
       }
@@ -305,11 +299,12 @@ export function sanitizeFormDataForFirestore(data: MentorFormData): MentorFormDa
     sessionTypesOther: clampString(data.sessionTypesOther.trim(), FIELD_LIMITS.sessionTypesOther),
     menteeCategories: data.menteeCategories.slice(0, 12),
     excludedTopics: clampString(data.excludedTopics.trim(), FIELD_LIMITS.excludedTopics),
-    meetingModes: data.meetingModes.slice(0, 6),
-    meetingModeOther: clampString(data.meetingModeOther.trim(), FIELD_LIMITS.meetingModeOther),
+    meetingModes: ['Zoom'],
+    meetingModeOther: '',
     sessionDurations: data.sessionDurations.slice(0, 8),
     sessionDurationOther: clampString(data.sessionDurationOther.trim(), FIELD_LIMITS.sessionDurationOther),
     bufferPeriodOther: clampString(data.bufferPeriodOther.trim(), FIELD_LIMITS.bufferPeriodOther),
+    sessionFormat: 'One-on-One Only',
     availableDays: data.availableDays.slice(0, 7),
     exactTimings: clampString(data.exactTimings.trim(), FIELD_LIMITS.exactTimings),
     preferredTimeSlots: data.preferredTimeSlots.slice(0, 10),
@@ -317,14 +312,17 @@ export function sanitizeFormDataForFirestore(data: MentorFormData): MentorFormDa
     timeZone: clampString(data.timeZone.trim(), FIELD_LIMITS.timeZone),
     timeZoneOther: clampString(data.timeZoneOther.trim(), FIELD_LIMITS.timeZoneOther),
     blackoutPeriods: clampString(data.blackoutPeriods.trim(), FIELD_LIMITS.blackoutPeriods),
+    notificationChannel: '',
     rescheduleNoticeOther: clampString(data.rescheduleNoticeOther.trim(), FIELD_LIMITS.rescheduleNoticeOther),
     mentorCancelNotice: clampString(data.mentorCancelNotice.trim(), FIELD_LIMITS.mentorCancelNotice),
+    teamCancellationMgmt: '',
     preferredFee: clampString(data.preferredFee.trim(), FIELD_LIMITS.preferredFee),
     fee15: clampString(data.fee15.trim(), FIELD_LIMITS.fee),
     fee30: clampString(data.fee30.trim(), FIELD_LIMITS.fee),
     fee45: clampString(data.fee45.trim(), FIELD_LIMITS.fee),
     fee60: clampString(data.fee60.trim(), FIELD_LIMITS.fee),
     fee90: clampString(data.fee90.trim(), FIELD_LIMITS.fee),
+    paymentFacilitation: '',
     commercialTerms: clampString(data.commercialTerms.trim(), FIELD_LIMITS.commercialTerms),
     displayConsents: data.displayConsents.slice(0, 14),
     additionalBackground: clampString(data.additionalBackground.trim(), FIELD_LIMITS.additionalBackground),
@@ -344,8 +342,7 @@ export function isSectionComplete(sectionIndex: number, data: MentorFormData): b
         data.rescheduleNotice ||
           data.mentorCancelNotice.trim() ||
           data.policy24HrComfort ||
-          data.emergencyCoordination ||
-          data.teamCancellationMgmt,
+          data.emergencyCoordination,
       );
     case 6:
       return Boolean(
@@ -356,7 +353,6 @@ export function isSectionComplete(sectionIndex: number, data: MentorFormData): b
           data.fee60.trim() ||
           data.fee90.trim() ||
           data.feesNegotiable ||
-          data.paymentFacilitation ||
           data.gstRegistered,
       );
     case 7:

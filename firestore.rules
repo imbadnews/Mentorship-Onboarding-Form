@@ -77,130 +77,69 @@ service cloud.firestore {
         'additionalBackground', 'programmeSuggestions', 'additionalInfo',
         'declarationChecks', 'finalConfirmation',
         'submittedAt', 'updatedAt'
-      ]) && data.keys().hasOnly([
-        'referenceCode', 'status', 'adminNotes',
-        'fullName', 'email', 'whatsapp', 'designation', 'organisation', 'location',
-        'linkedinUrl', 'yearsExperience', 'education', 'previousOrganisations',
-        'barCouncilDetails', 'languages', 'cvFileName', 'cvLink', 'hasCvAttachment',
-        'photoFileName', 'photoLink', 'photoThumbnailDataUrl',
-        'bio', 'expertiseAreas', 'expertiseOther', 'specificSubjects',
-        'achievements', 'specialisedIndustries',
-        'sessionTypes', 'sessionTypesOther', 'menteeCategories', 'excludedTopics',
-        'multipleSessions', 'shareResources',
-        'meetingModes', 'meetingModeOther', 'sessionDurations', 'sessionDurationOther',
-        'maxSessionsPerDay', 'sessionsPerWeek', 'bufferPeriod', 'bufferPeriodOther',
-        'sessionFormat',
-        'availableDays', 'exactTimings', 'preferredTimeSlots', 'preferredTimeSlotsOther',
-        'timeZone', 'timeZoneOther', 'bookingNotice', 'availabilityUpdateFreq',
-        'blackoutPeriods', 'schedulePreference', 'notificationChannel',
-        'rescheduleNotice', 'rescheduleNoticeOther', 'mentorCancelNotice',
-        'policy24HrComfort', 'emergencyCoordination', 'teamCancellationMgmt',
-        'preferredFee', 'fee15', 'fee30', 'fee45', 'fee60', 'fee90',
-        'feesNegotiable', 'paymentFacilitation', 'gstRegistered', 'commercialTerms',
-        'displayConsents', 'profileVisibleBeforeBooking', 'promotionalUsageConsent',
-        'officialChannelComms',
-        'additionalBackground', 'programmeSuggestions', 'additionalInfo',
-        'declarationChecks', 'finalConfirmation',
-        'submittedAt', 'updatedAt'
-      ]);
+      ]) && data.keys().size() == 80;
     }
 
-    function isValidMentorApplication(data) {
-      return hasValidApplicationKeys(data) &&
-        data.referenceCode is string &&
-        data.referenceCode.matches('^LL-[0-9]{4}-[A-Z0-9]{6}$') &&
-        data.status in ['pending', 'under_review', 'approved', 'waitlisted', 'declined'] &&
-        isOptionalString(data.adminNotes, 3000) &&
-        // Section 1
-        isBoundedString(data.fullName, 2, 160) &&
-        isBoundedString(data.email, 5, 200) &&
-        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
-        isBoundedString(data.whatsapp, 6, 40) &&
-        isBoundedString(data.designation, 2, 160) &&
-        isBoundedString(data.organisation, 2, 200) &&
-        isBoundedString(data.location, 2, 160) &&
-        isOptionalString(data.linkedinUrl, 350) &&
-        isBoundedString(data.yearsExperience, 1, 60) &&
-        isBoundedString(data.education, 2, 600) &&
-        isOptionalString(data.previousOrganisations, 800) &&
-        isOptionalString(data.barCouncilDetails, 300) &&
-        isBoundedString(data.languages, 2, 300) &&
-        isOptionalString(data.cvFileName, 240) &&
-        isOptionalString(data.cvLink, 500) &&
-        data.hasCvAttachment is bool &&
-        isOptionalString(data.photoFileName, 240) &&
-        isOptionalString(data.photoLink, 500) &&
-        isOptionalString(data.photoThumbnailDataUrl, 120000) &&
-        (data.photoThumbnailDataUrl == '' || data.photoThumbnailDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')) &&
-        // Section 2
-        isBoundedString(data.bio, 20, 2500) &&
-        isValidStringList(data.expertiseAreas, 20, 1) &&
-        isOptionalString(data.expertiseOther, 400) &&
-        isOptionalString(data.specificSubjects, 1500) &&
-        isOptionalString(data.achievements, 2000) &&
-        isOptionalString(data.specialisedIndustries, 1200) &&
-        // Section 3
-        isValidStringList(data.sessionTypes, 20, 1) &&
-        isOptionalString(data.sessionTypesOther, 400) &&
-        isValidStringList(data.menteeCategories, 12, 1) &&
-        isOptionalString(data.excludedTopics, 1000) &&
-        data.multipleSessions in ['', 'Yes', 'No', 'Depending on availability'] &&
-        data.shareResources in ['', 'Yes', 'No', 'Depending on the session'] &&
-        // Section 4
-        isValidStringList(data.meetingModes, 6, 1) &&
-        isOptionalString(data.meetingModeOther, 200) &&
-        isValidStringList(data.sessionDurations, 8, 1) &&
-        isOptionalString(data.sessionDurationOther, 200) &&
-        data.maxSessionsPerDay in ['', '1', '2', '3', '4', '5', 'More than 5', 'Flexible'] &&
-        data.sessionsPerWeek in ['', '1–2', '3–5', '6–10', 'More than 10', 'Flexible'] &&
-        data.bufferPeriod in ['', 'No buffer required', '10 minutes', '15 minutes', '30 minutes', 'Other'] &&
-        isOptionalString(data.bufferPeriodOther, 200) &&
-        data.sessionFormat in ['', 'One-on-One Only', 'Small Group Sessions', 'Both'] &&
-        // Section 5
-        isValidStringList(data.availableDays, 7, 1) &&
-        isOptionalString(data.exactTimings, 1200) &&
-        isValidStringList(data.preferredTimeSlots, 10, 0) &&
-        isOptionalString(data.preferredTimeSlotsOther, 300) &&
-        isOptionalString(data.timeZone, 120) &&
-        isOptionalString(data.timeZoneOther, 160) &&
-        data.bookingNotice in ['', '24 Hours', '48 Hours', '72 Hours', '1 Week'] &&
-        data.availabilityUpdateFreq in ['', 'Weekly', 'Bi-weekly', 'Monthly', 'Only when there is a change'] &&
-        isOptionalString(data.blackoutPeriods, 1000) &&
-        data.schedulePreference in ['', 'Weekly', 'Monthly', 'Both are fine'] &&
-        data.notificationChannel in ['', 'Email', 'WhatsApp', 'Both'] &&
-        // Section 6
-        data.rescheduleNotice in ['', '12 Hours', '24 Hours', '48 Hours', 'Other'] &&
-        isOptionalString(data.rescheduleNoticeOther, 200) &&
-        isOptionalString(data.mentorCancelNotice, 300) &&
-        data.policy24HrComfort in ['', 'Yes', 'No', 'Open to discussion'] &&
-        data.emergencyCoordination in ['', 'Yes', 'No'] &&
-        data.teamCancellationMgmt in ['', 'Yes', 'No'] &&
-        // Section 7
-        isOptionalString(data.preferredFee, 300) &&
-        isOptionalString(data.fee15, 80) &&
-        isOptionalString(data.fee30, 80) &&
-        isOptionalString(data.fee45, 80) &&
-        isOptionalString(data.fee60, 80) &&
-        isOptionalString(data.fee90, 80) &&
-        data.feesNegotiable in ['', 'Yes', 'No', 'Depending on the engagement terms'] &&
-        data.paymentFacilitation in ['', 'Yes', 'No', 'Open to discussion'] &&
-        data.gstRegistered in ['', 'Yes', 'No', 'Not Applicable'] &&
-        isOptionalString(data.commercialTerms, 1500) &&
-        // Section 8
-        isValidStringList(data.displayConsents, 14, 0) &&
-        data.profileVisibleBeforeBooking in ['', 'Yes', 'No'] &&
-        data.promotionalUsageConsent in ['', 'Yes', 'No', 'Only with prior approval'] &&
-        data.officialChannelComms in ['', 'Yes', 'No'] &&
-        // Section 9
-        isOptionalString(data.additionalBackground, 1500) &&
-        isOptionalString(data.programmeSuggestions, 1500) &&
-        isOptionalString(data.additionalInfo, 1500) &&
-        // Section 10
-        isValidStringList(data.declarationChecks, 6, 6) &&
-        data.finalConfirmation == true &&
-        // Timestamps
-        data.submittedAt is timestamp &&
-        data.updatedAt is timestamp;
+    function isValidCoreFields(d) {
+      return d.referenceCode is string &&
+        d.referenceCode.matches('^LL-[0-9]{4}-[A-Z0-9]{6}$') &&
+        d.status in ['pending', 'under_review', 'approved', 'waitlisted', 'declined'] &&
+        d.adminNotes is string && d.adminNotes.size() <= 3000 &&
+        isBoundedString(d.fullName, 2, 160) &&
+        isBoundedString(d.email, 5, 200) &&
+        d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        isBoundedString(d.whatsapp, 6, 40) &&
+        isBoundedString(d.designation, 2, 160) &&
+        isBoundedString(d.organisation, 2, 200) &&
+        isBoundedString(d.location, 2, 160) &&
+        isBoundedString(d.yearsExperience, 1, 60) &&
+        isBoundedString(d.education, 2, 600) &&
+        isBoundedString(d.languages, 2, 300) &&
+        isBoundedString(d.bio, 20, 2500) &&
+        d.hasCvAttachment is bool &&
+        d.photoThumbnailDataUrl is string && d.photoThumbnailDataUrl.size() <= 120000 &&
+        (d.photoThumbnailDataUrl == '' || d.photoThumbnailDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')) &&
+        d.finalConfirmation == true &&
+        d.submittedAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidListsAndEnums(d) {
+      return isValidStringList(d.expertiseAreas, 20, 1) &&
+        isValidStringList(d.sessionTypes, 20, 1) &&
+        isValidStringList(d.menteeCategories, 12, 1) &&
+        isValidStringList(d.meetingModes, 6, 1) &&
+        isValidStringList(d.sessionDurations, 8, 1) &&
+        isValidStringList(d.availableDays, 7, 1) &&
+        isValidStringList(d.preferredTimeSlots, 10, 0) &&
+        isValidStringList(d.displayConsents, 14, 0) &&
+        isValidStringList(d.declarationChecks, 6, 6) &&
+        d.multipleSessions in ['', 'Yes', 'No', 'Depending on availability'] &&
+        d.shareResources in ['', 'Yes', 'No', 'Depending on the session'] &&
+        d.maxSessionsPerDay in ['', '1', '2', '3', '4', '5', 'More than 5', 'Flexible'] &&
+        d.sessionsPerWeek in ['', '1–2', '3–5', '6–10', 'More than 10', 'Flexible'] &&
+        d.bufferPeriod in ['', 'No buffer required', '10 minutes', '15 minutes', '30 minutes', 'Other'] &&
+        d.sessionFormat in ['', 'One-on-One Only', 'Small Group Sessions', 'Both'] &&
+        d.bookingNotice in ['', '24 Hours', '48 Hours', '72 Hours', '1 Week'] &&
+        d.availabilityUpdateFreq in ['', 'Weekly', 'Bi-weekly', 'Monthly', 'Only when there is a change'] &&
+        d.schedulePreference in ['', 'Weekly', 'Monthly', 'Both are fine'] &&
+        d.notificationChannel in ['', 'Email', 'WhatsApp', 'Both'] &&
+        d.rescheduleNotice in ['', '12 Hours', '24 Hours', '48 Hours', 'Other'] &&
+        d.policy24HrComfort in ['', 'Yes', 'No', 'Open to discussion'] &&
+        d.emergencyCoordination in ['', 'Yes', 'No'] &&
+        d.teamCancellationMgmt in ['', 'Yes', 'No'] &&
+        d.feesNegotiable in ['', 'Yes', 'No', 'Depending on the engagement terms'] &&
+        d.paymentFacilitation in ['', 'Yes', 'No', 'Open to discussion'] &&
+        d.gstRegistered in ['', 'Yes', 'No', 'Not Applicable'] &&
+        d.profileVisibleBeforeBooking in ['', 'Yes', 'No'] &&
+        d.promotionalUsageConsent in ['', 'Yes', 'No', 'Only with prior approval'] &&
+        d.officialChannelComms in ['', 'Yes', 'No'];
+    }
+
+    function isValidMentorApplication(d) {
+      return hasValidApplicationKeys(d) &&
+        isValidCoreFields(d) &&
+        isValidListsAndEnums(d);
     }
 
     function isValidCvAttachment(data) {
@@ -221,12 +160,11 @@ service cloud.firestore {
       // Prospective mentors submit anonymously with strict schema, pending-only status, and server timestamps
       allow create: if isValidId(applicationId) &&
         applicationId.size() >= 8 &&
-        isValidMentorApplication(incoming()) &&
-        incoming().status == 'pending' &&
-        incoming().adminNotes == '' &&
-        incoming().submittedAt == request.time &&
-        incoming().updatedAt == request.time &&
-        (!incoming().hasCvAttachment || existsAfter(/databases/$(database)/documents/mentorApplications/$(applicationId)/attachments/cv));
+        isValidMentorApplication(request.resource.data) &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.adminNotes == '' &&
+        request.resource.data.submittedAt == request.time &&
+        request.resource.data.updatedAt == request.time;
 
       // Strict PII isolation: only verified Legally Lit admins may read, list, update, or delete
       allow get: if isValidId(applicationId) && isAdmin();

@@ -94,8 +94,8 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     numberLabel: '04',
     shortTitle: 'Session Preferences',
     title: 'Session Preferences',
-    subtitle: 'Choose your preferred video platforms, durations, pacing, buffer periods, and format.',
-    questionRange: 'Questions 25–30',
+    subtitle: 'Choose your preferred session durations, pacing, and buffer periods for one-on-one Zoom sessions.',
+    questionRange: 'Questions 25–28',
   },
   {
     id: 'availability',
@@ -104,7 +104,7 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     shortTitle: 'Availability & Scheduling',
     title: 'Availability & Scheduling',
     subtitle: 'Help us coordinate bookings accurately across your preferred days, windows, and time zone.',
-    questionRange: 'Questions 31–39',
+    questionRange: 'Questions 29–36',
   },
   {
     id: 'cancellation-policy',
@@ -112,8 +112,8 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     numberLabel: '06',
     shortTitle: 'Booking & Rescheduling',
     title: 'Booking, Cancellation & Rescheduling',
-    subtitle: 'Confirm your expectations for advance notice, unavoidable changes, and team coordination.',
-    questionRange: 'Questions 40–44',
+    subtitle: 'Confirm your expectations for advance notice, rescheduling, and unavoidable changes.',
+    questionRange: 'Questions 37–40',
   },
   {
     id: 'commercial-terms',
@@ -121,8 +121,8 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     numberLabel: '07',
     shortTitle: 'Fees & Commercials',
     title: 'Professional Fees & Commercial Terms',
-    subtitle: 'Indicate your session fee structure, negotiability, payout coordination, and GST status.',
-    questionRange: 'Questions 45–50',
+    subtitle: 'Indicate your session fee structure, negotiability, and GST status.',
+    questionRange: 'Questions 41–45',
   },
   {
     id: 'profile-consent',
@@ -131,7 +131,7 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     shortTitle: 'Profile & Consent',
     title: 'Website Profile & Consent',
     subtitle: 'Choose exactly which details may appear publicly and how you prefer student inquiries routed.',
-    questionRange: 'Questions 51–54',
+    questionRange: 'Questions 46–49',
   },
   {
     id: 'additional-info',
@@ -140,7 +140,7 @@ export const FORM_SECTIONS: SectionDefinition[] = [
     shortTitle: 'Additional Information',
     title: 'Additional Information',
     subtitle: 'Share any further context, suggestions for the programme, or supporting notes.',
-    questionRange: 'Questions 55–57',
+    questionRange: 'Questions 50–52',
   },
   {
     id: 'declaration',
@@ -357,7 +357,7 @@ export const INITIAL_FORM_DATA: MentorFormData = {
   multipleSessions: '',
   shareResources: '',
 
-  meetingModes: [],
+  meetingModes: ['Zoom'],
   meetingModeOther: '',
   sessionDurations: [],
   sessionDurationOther: '',
@@ -365,7 +365,7 @@ export const INITIAL_FORM_DATA: MentorFormData = {
   sessionsPerWeek: '',
   bufferPeriod: '',
   bufferPeriodOther: '',
-  sessionFormat: '',
+  sessionFormat: 'One-on-One Only',
 
   availableDays: [],
   exactTimings: '',

@@ -54,7 +54,7 @@ const ONBOARDING_STEPS = [
     step: '03',
     title: 'Begin Mentoring Sessions',
     description:
-      'Receive organised weekly or monthly schedules and conduct focused one-on-one sessions via Google Meet, Zoom, or Microsoft Teams.',
+      'Receive organised weekly or monthly schedules and conduct focused one-on-one sessions via Zoom.',
   },
 ];
 

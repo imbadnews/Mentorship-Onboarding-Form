@@ -13,8 +13,10 @@ import {
   INITIAL_FORM_DATA,
   PREVIEW_MODE_SKIP_REQUIRED,
 } from './constants/formOptions';
+import { sendToAutoSyncWebhook } from './lib/autoSync';
 import { submitMentorApplication, testConnection } from './lib/firebase';
 import type { AppView, CvAttachmentDraft, MentorFormData } from './types/mentor';
+import { sanitizeFormDataForFirestore } from './utils/validation';
 
 interface StoredDraft {
   formData: MentorFormData;
@@ -179,11 +181,29 @@ export default function App() {
     setSubmitting(true);
     setSubmitError(null);
     try {
+      const sanitized = sanitizeFormDataForFirestore({
+        ...formData,
+        hasCvAttachment: Boolean(cvAttachment),
+      });
       const result = await submitMentorApplication(formData, cvAttachment);
+      // Fire-and-forget automatic upload to Google Drive & Sheets when webhook is configured.
+      // Firestore remains the primary source of truth so a slow webhook never blocks the receipt.
+      void sendToAutoSyncWebhook(
+        {
+          ...sanitized,
+          id: result.id,
+          referenceCode: result.referenceCode,
+          status: 'pending',
+          adminNotes: '',
+          submittedAtIso: result.submittedAtIso,
+          updatedAtIso: result.submittedAtIso,
+        },
+        cvAttachment,
+      );
       setReceipt({
         referenceCode: result.referenceCode,
         submittedAtIso: result.submittedAtIso,
-        data: formData,
+        data: sanitized,
       });
       setActiveView('confirmation');
       window.scrollTo({ top: 0, behavior: 'smooth' });

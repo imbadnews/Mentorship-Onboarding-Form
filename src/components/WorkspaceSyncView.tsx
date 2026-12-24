@@ -2,6 +2,7 @@ import type { User } from 'firebase/auth';
 import {
   AlertCircle,
   Check,
+  Copy,
   ExternalLink,
   FolderOpen,
   Loader2,
@@ -24,6 +25,10 @@ import {
   signInWorkspaceWithGoogle,
   signOutAdmin,
 } from '../lib/firebase';
+import {
+  APPS_SCRIPT_SOURCE,
+  isAutoSyncConfigured,
+} from '../lib/autoSync';
 import {
   appendRowsToSheet,
   buildSheetRow,
@@ -55,6 +60,19 @@ export function WorkspaceSyncView() {
   const [syncing, setSyncing] = useState(false);
   const [syncStatus, setSyncStatus] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
+  const [scriptCopied, setScriptCopied] = useState(false);
+
+  const autoSyncActive = isAutoSyncConfigured();
+
+  const handleCopyAppsScript = async () => {
+    try {
+      await navigator.clipboard.writeText(APPS_SCRIPT_SOURCE);
+      setScriptCopied(true);
+      window.setTimeout(() => setScriptCopied(false), 2500);
+    } catch {
+      setErrorMsg('Could not copy automatically. Please copy the script from google-apps-script/Code.gs in your repository.');
+    }
+  };
 
   useEffect(() => {
     const unsubscribe = initWorkspaceAuth(
@@ -443,6 +461,61 @@ export function WorkspaceSyncView() {
               {syncing ? 'Syncing…' : `Sync ${pendingRecords.length} New Submission(s)`}
             </button>
           </div>
+        </div>
+
+        {/* Automatic Sync Setup */}
+        <div className="bg-white border border-zinc-200 p-6 sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#AE0A09]">
+                Automatic Upload
+              </p>
+              <h2 className="font-serif text-2xl font-semibold text-[#0A0A0C]">
+                {autoSyncActive
+                  ? 'Automatic Google Sheets & Drive sync is active'
+                  : 'Turn on automatic sync (one-time setup)'}
+              </h2>
+              <p className="text-sm text-zinc-600 max-w-xl leading-relaxed">
+                {autoSyncActive
+                  ? 'Every new mentor submission automatically uploads attached PDFs and photos into Google Drive and appends the row to your sheet—no manual sync required.'
+                  : 'Add a 2-minute Google Apps Script inside your "mentorship details" Sheet so every future mentor submission uploads its CV, photo, and details automatically the moment they click Submit.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleCopyAppsScript()}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-white border border-zinc-300 text-[#0A0A0C] hover:border-[#0A0A0C] transition-colors cursor-pointer ll-focus shrink-0"
+            >
+              {scriptCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
+                  <span>Script Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copy Apps Script</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {!autoSyncActive && (
+            <ol className="list-decimal list-inside space-y-2 text-sm text-zinc-600 border-t border-zinc-200 pt-4">
+              <li>
+                Open your <strong>{GOOGLE_SHEET_NAME}</strong> Google Sheet and go to{' '}
+                <strong>Extensions → Apps Script</strong>.
+              </li>
+              <li>
+                Paste the copied script, then click <strong>Deploy → New deployment → Web app</strong>{' '}
+                (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>).
+              </li>
+              <li>
+                Copy the <code>/exec</code> URL, add it in Vercel Environment Variables as{' '}
+                <code>VITE_GOOGLE_APPS_SCRIPT_URL</code>, and redeploy once.
+              </li>
+            </ol>
+          )}
         </div>
       </div>
 
